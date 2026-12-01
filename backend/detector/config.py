@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = Path(os.environ.get('JOB_DETECTOR_DATA_DIR', ROOT / 'data')).resolve()
 DB_PATH = DATA_DIR / 'app.sqlite3'
 CHROMA_PATH = DATA_DIR / 'chroma'

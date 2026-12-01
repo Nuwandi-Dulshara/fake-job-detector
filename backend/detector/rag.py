@@ -1,4 +1,4 @@
-"""Nomic embeddings and cosine nearest-neighbor retrieval across both labels."""
+"""Ollama embeddings and cosine nearest-neighbor retrieval across both labels."""
 import math
 from concurrent.futures import ThreadPoolExecutor
 
@@ -6,7 +6,7 @@ import chromadb
 import ollama
 from chromadb.config import Settings
 
-from detector.config import CHROMA_PATH, COLLECTION, EMBED_MODEL, OLLAMA_HOST, MAX_JOB_LENGTH
+from backend.detector.config import CHROMA_PATH, COLLECTION, EMBED_MODEL, OLLAMA_HOST, MAX_JOB_LENGTH
 
 EMBED_CHARS = 4000
 
@@ -15,6 +15,16 @@ class ServiceUnavailable(RuntimeError):
 
 def ollama_client():
     return ollama.Client(host=OLLAMA_HOST, timeout=180)
+
+def run_model(operation, **kwargs):
+    """Retry a crashed local model runner once using the CPU."""
+    try:
+        return operation(**kwargs)
+    except ollama.ResponseError as exc:
+        if exc.status_code != 500 or 'process has terminated' not in str(exc):
+            raise
+        kwargs['options'] = {**kwargs.get('options', {}), 'num_gpu': 0}
+        return operation(**kwargs)
 
 def chroma_client(path=CHROMA_PATH):
     return chromadb.PersistentClient(path=str(path), settings=Settings(anonymized_telemetry=False))
@@ -30,7 +40,8 @@ def validate_job(text):
 def embed(client, texts, query=False):
     prefix = 'search_query: ' if query else 'search_document: '
     try:
-        response = client.embed(model=EMBED_MODEL, input=[prefix + t[:EMBED_CHARS] for t in texts], truncate=True)
+        inputs = [prefix + t[:EMBED_CHARS] for t in texts]
+        response = run_model(client.embed, model=EMBED_MODEL, input=inputs, truncate=True)
         vectors = response['embeddings']
         if len(vectors) != len(texts) or any(not v or not all(math.isfinite(x) for x in v) for v in vectors):
             raise ValueError('Invalid embedding response')

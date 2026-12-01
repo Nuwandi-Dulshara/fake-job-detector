@@ -4,11 +4,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 
 from backend.app.dependencies import auth_for_request, current_user, require_csrf, index_status
 from backend.app.schemas import AnalysisListResponse, AnalysisRequest, AnalysisResponse
-from detector.analysis import AnalysisService
-from detector.reports import download_report
-from detector.risk import DISCLAIMER
-from detector.rag import ServiceUnavailable
-from detector.storage import connect
+from backend.detector.analysis import AnalysisService
+from backend.detector.reports import download_report
+from backend.detector.risk import DISCLAIMER
+from backend.detector.rag import ServiceUnavailable
+from backend.detector.storage import connect
 
 router = APIRouter(prefix='/analyses')
 

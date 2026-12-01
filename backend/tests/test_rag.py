@@ -8,7 +8,7 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 def test_clean_dataset_missing_and_labels(tmp_path):
-    from detector.dataset import load_jobs
+    from backend.detector.dataset import load_jobs
     p = tmp_path / 'jobs.csv'
     write_csv(p, [{'job_id':1,'title':'Engineer','description':'<p>Build &amp; test</p>','fraudulent':0},
                   {'job_id':2,'title':'Assistant','fraudulent':1}])
@@ -21,7 +21,7 @@ def test_clean_dataset_missing_and_labels(tmp_path):
     with pytest.raises(ValueError, match='label'): load_jobs(p)
 
 def test_duplicate_ids_rejected(tmp_path):
-    from detector.dataset import load_jobs
+    from backend.detector.dataset import load_jobs
     p = tmp_path / 'jobs.csv'
     write_csv(p, [{'job_id':1,'title':'A','fraudulent':0}, {'job_id':1,'title':'B','fraudulent':1}])
     with pytest.raises(ValueError, match='unique'): load_jobs(p)
@@ -32,7 +32,7 @@ class Embedder:
 
 @pytest.mark.parametrize('corruption', ['missing_document', 'duplicate_id', 'nan_distance', 'blank_document'])
 def test_corrupt_retrieval_never_produces_a_misleading_score(corruption):
-    from detector.rag import Retriever, ServiceUnavailable
+    from backend.detector.rag import Retriever, ServiceUnavailable
     class CorruptCollection:
         def count(self): return 2
         def query(self, **kwargs):
@@ -49,13 +49,13 @@ def test_corrupt_retrieval_never_produces_a_misleading_score(corruption):
 
 @pytest.mark.parametrize('value', [None, 123, []])
 def test_non_text_job_is_a_validation_error(value):
-    from detector.rag import validate_job
+    from backend.detector.rag import validate_job
     with pytest.raises(ValueError): validate_job(value)
 
 def test_chroma_retrieves_both_classes_and_fewer_than_five(tmp_path):
     import chromadb
-    from detector.rag import Retriever, index_jobs
-    from detector.config import EMBED_MODEL
+    from backend.detector.rag import Retriever, index_jobs
+    from backend.detector.config import EMBED_MODEL
     collection = chromadb.PersistentClient(path=str(tmp_path / 'chroma')).create_collection(
         'jobs_test', metadata={'embedding_model':EMBED_MODEL,'hnsw:space':'cosine'})
     jobs = [{'id':str(i),'title':f'Job {i}','text':f'Job description {i}', 'fraudulent':i%2} for i in range(3)]
@@ -71,7 +71,7 @@ def test_chroma_retrieves_both_classes_and_fewer_than_five(tmp_path):
 
 def test_empty_collection_and_input_validation(tmp_path):
     import chromadb
-    from detector.rag import Retriever
+    from backend.detector.rag import Retriever
     c = chromadb.PersistentClient(path=str(tmp_path / 'chroma')).create_collection('empty_jobs')
     r = Retriever(collection=c, client=Embedder())
     assert r.retrieve('A valid job advertisement with enough detail for testing.') == []
@@ -80,8 +80,8 @@ def test_empty_collection_and_input_validation(tmp_path):
 
 def test_invalid_build_options_do_not_change_existing_index(tmp_path):
     from build_db import build
-    from detector.rag import chroma_client
-    from detector.config import COLLECTION
+    from backend.detector.rag import chroma_client
+    from backend.detector.config import COLLECTION
     p = tmp_path / 'jobs.csv'
     write_csv(p,[{'job_id':1,'title':'Engineer','description':'Build things','fraudulent':0}])
     client = chroma_client(tmp_path/'chroma')
@@ -91,7 +91,7 @@ def test_invalid_build_options_do_not_change_existing_index(tmp_path):
     assert client.get_collection(COLLECTION).count() == 1
 
 def test_chroma_count_failure_is_actionable():
-    from detector.rag import Retriever,ServiceUnavailable
+    from backend.detector.rag import Retriever,ServiceUnavailable
     class Broken:
         def count(self): raise RuntimeError('disk failure')
     with pytest.raises(ServiceUnavailable,match='index'):
@@ -99,8 +99,8 @@ def test_chroma_count_failure_is_actionable():
 
 def test_only_five_nearest_records_determine_risk(tmp_path):
     import chromadb
-    from detector.rag import Retriever
-    from detector.risk import score_matches
+    from backend.detector.rag import Retriever
+    from backend.detector.risk import score_matches
     c = chromadb.PersistentClient(path=str(tmp_path/'chroma')).create_collection('nearest_jobs',metadata={'hnsw:space':'cosine'})
     c.add(ids=[str(i) for i in range(7)], embeddings=[[1.0,i/10] for i in range(7)],
           documents=[f'Example job {i}' for i in range(7)],
@@ -111,8 +111,8 @@ def test_only_five_nearest_records_determine_risk(tmp_path):
 
 def test_interrupted_build_resumes_and_rejects_changed_dataset(tmp_path, monkeypatch):
     import build_db
-    from detector.config import COLLECTION
-    from detector.rag import chroma_client, ServiceUnavailable
+    from backend.detector.config import COLLECTION
+    from backend.detector.rag import chroma_client, ServiceUnavailable
     p = tmp_path / 'jobs.csv'
     rows = [{'job_id': i, 'title': 'Assistant', 'description': 'Office work', 'fraudulent': i % 2}
             for i in range(3)]
@@ -138,8 +138,8 @@ def test_interrupted_build_resumes_and_rejects_changed_dataset(tmp_path, monkeyp
     assert c.count() == 3
 
 def test_production_retriever_rejects_incompatible_embedding_length(tmp_path, monkeypatch):
-    import detector.rag as rag
-    from detector.config import COLLECTION, EMBED_MODEL
+    import backend.detector.rag as rag
+    from backend.detector.config import COLLECTION, EMBED_MODEL
     c = rag.chroma_client(tmp_path/'chroma')
     c.create_collection(COLLECTION, metadata={'complete': True, 'expected_count': 0,
         'embedding_model': EMBED_MODEL, 'embedding_chars': 100})

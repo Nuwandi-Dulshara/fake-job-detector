@@ -1,4 +1,4 @@
-from detector.risk import DISCLAIMER
+from backend.detector.risk import DISCLAIMER
 
 def report_loader(service, token, analysis_id):
     """Deferred Streamlit download: reauthorize when bytes are requested."""

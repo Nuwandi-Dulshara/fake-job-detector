@@ -8,8 +8,8 @@ from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError, InvalidHashError
 from email_validator import validate_email, EmailNotValidError
 
-from detector.config import DB_PATH
-from detector.storage import connect, initialize
+from backend.detector.config import DB_PATH
+from backend.detector.storage import connect, initialize
 
 HASHER = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=2)
 DUMMY_HASH = HASHER.hash(secrets.token_urlsafe(32))

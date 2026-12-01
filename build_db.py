@@ -2,9 +2,9 @@
 import argparse
 import time
 
-from detector.config import CHROMA_PATH, COLLECTION, DATASET_PATH, EMBED_MODEL
-from detector.dataset import dataset_digest, load_jobs
-from detector.rag import EMBED_CHARS, chroma_client, index_jobs, ollama_client
+from backend.detector.config import CHROMA_PATH, COLLECTION, DATASET_PATH, EMBED_MODEL
+from backend.detector.dataset import dataset_digest, load_jobs
+from backend.detector.rag import EMBED_CHARS, chroma_client, index_jobs, ollama_client
 
 def build(dataset=DATASET_PATH, path=CHROMA_PATH, batch_size=16, rebuild=False, workers=1):
     if not isinstance(batch_size,int) or not 1 <= batch_size <= 256:

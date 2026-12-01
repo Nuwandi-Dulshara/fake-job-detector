@@ -13,17 +13,18 @@ ollama pull llama3.2:1b
 ollama serve
 ```
 
-In another terminal, start the backend:
+From the project root, create the Python environment and start the backend:
 
 ```powershell
-cd 'D:\my projects\gihub projects\python\fake-job-detector'
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
 In a third terminal, start the frontend:
 
 ```powershell
-cd 'D:\my projects\gihub projects\python\fake-job-detector\frontend'
+cd frontend
 npm.cmd ci
 npm.cmd run dev
 ```
@@ -73,8 +74,9 @@ npm.cmd run test:e2e
 ## Project structure
 
 ```text
-backend/             FastAPI app, API routes, schemas, and backend tests
-detector/            Auth, storage, dataset, RAG, explanations, reports, and risk logic
+backend/app/         FastAPI app, API routes, and schemas
+backend/tests/       API and domain tests
+backend/detector/    Auth, storage, dataset, RAG, explanations, reports, and risk logic
 frontend/             React/Vite app, styles, tests, and browser checks
 data/                SQLite database and persistent ChromaDB index
 build_db.py          Resumable production corpus indexer

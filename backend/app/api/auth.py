@@ -17,7 +17,7 @@ def register(payload: RegisterRequest, _csrf=Depends(require_csrf)):
     except ValueError as exc:
         from fastapi import HTTPException
         raise HTTPException(status_code=409 if 'already' in str(exc).lower() or 'email' in str(exc).lower() else 422, detail=str(exc)) from exc
-    from detector.storage import connect
+    from backend.detector.storage import connect
     with connect(auth_for_request().path) as db:
         row = db.execute('SELECT id,email,is_admin,created_at FROM users WHERE id=?', (user_id,)).fetchone()
     return dict(row)

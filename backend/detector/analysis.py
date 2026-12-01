@@ -1,10 +1,10 @@
 import json
 
-from detector.auth import Auth
-from detector.explanation import explain, LANGUAGES
-from detector.rag import Retriever, validate_job
-from detector.risk import score_matches
-from detector.storage import connect
+from backend.detector.auth import Auth
+from backend.detector.explanation import explain, LANGUAGES
+from backend.detector.rag import Retriever, validate_job
+from backend.detector.risk import score_matches
+from backend.detector.storage import connect
 
 class AnalysisService:
     def __init__(self, auth=None):

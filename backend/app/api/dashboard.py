@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 
 from backend.app.dependencies import auth_for_request, current_user
 from backend.app.api.analyses import list_analyses
-from detector.analysis import AnalysisService
+from backend.detector.analysis import AnalysisService
 
 router = APIRouter()
 

@@ -1,7 +1,7 @@
 import argparse
 from getpass import getpass
-from detector.admin import provision_admin
-from detector.auth import Auth
+from backend.detector.admin import provision_admin
+from backend.detector.auth import Auth
 
 def main():
     parser = argparse.ArgumentParser(description='Create a new admin account from a trusted local terminal.')

@@ -1,7 +1,7 @@
 """Admin creation is available only to a trusted local operator, never the UI."""
 import sqlite3
-from detector.auth import HASHER, normalize_email, validate_password
-from detector.storage import connect
+from backend.detector.auth import HASHER, normalize_email, validate_password
+from backend.detector.storage import connect
 
 def provision_admin(auth, email, password):
     email = normalize_email(email)

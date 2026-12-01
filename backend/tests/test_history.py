@@ -1,8 +1,8 @@
 import pytest
 
 def setup_users(tmp_path):
-    from detector.auth import Auth
-    from detector.analysis import AnalysisService
+    from backend.detector.auth import Auth
+    from backend.detector.analysis import AnalysisService
     auth = Auth(tmp_path / 'app.sqlite3')
     tokens = []
     for email in ['alice@example.com','bob@example.com']:

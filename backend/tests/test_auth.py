@@ -2,7 +2,7 @@ import sqlite3
 import pytest
 
 def service(tmp_path):
-    from detector.auth import Auth
+    from backend.detector.auth import Auth
     return Auth(tmp_path / 'app.sqlite3')
 
 def test_register_login_logout_and_no_admin(tmp_path):

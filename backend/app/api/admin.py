@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, Query
 
 from backend.app.dependencies import admin_user, auth_for_request
-from detector.admin import overview
+from backend.detector.admin import overview
 
 router = APIRouter(prefix='/admin')
 

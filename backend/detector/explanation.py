@@ -4,9 +4,9 @@ import re
 import logging
 from difflib import SequenceMatcher
 
-from detector.config import LLM_MODEL
-from detector.rag import ollama_client
-from detector.risk import score_matches
+from backend.detector.config import LLM_MODEL
+from backend.detector.rag import ollama_client, run_model
+from backend.detector.risk import score_matches
 
 LANGUAGES = ('English', 'සිංහල')
 
@@ -86,7 +86,8 @@ def explain(job, matches, language='English', client=None):
             return {'status':'no_shared_detail','reasons':[], 'text':summary + '\n\n' + (
                 'නිශ්චිත පොදු විස්තරයක් හඳුනාගත නොහැකි විය. දර්ශකය ලබාගත් වාර්තාවල ලේබල් මත පමණක් පදනම් වේ.' if sinhala else
                 'No specific shared detail was identified. The indicator is based only on the retrieved labels.')}
-        response = (client if client is not None else ollama_client()).chat(
+        model_client = client if client is not None else ollama_client()
+        response = run_model(model_client.chat,
             model=LLM_MODEL, stream=False,
             format={'type':'object', 'properties':{'selections':{
                 'type':'array', 'maxItems':3, 'uniqueItems':True,
