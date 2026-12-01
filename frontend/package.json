@@ -1,0 +1,9 @@
+{
+  "name": "fake-job-detector-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {"dev": "vite --host 127.0.0.1", "build": "vite build", "test": "vitest run", "test:e2e": "playwright test"},
+  "dependencies": {"@vitejs/plugin-react": "latest", "axios": "latest", "vite": "latest", "react": "latest", "react-dom": "latest", "react-router-dom": "latest"},
+  "devDependencies": {"vitest": "latest", "jsdom": "latest", "@testing-library/react": "latest", "@testing-library/jest-dom": "latest", "@playwright/test": "latest"}
+}

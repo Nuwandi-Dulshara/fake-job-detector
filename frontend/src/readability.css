@@ -1,0 +1,24 @@
+/* Accessible type scale shared by every authenticated and public view. */
+:root { font-size: 16px; --muted: #66766e; }
+body { font-size: 1rem; line-height: 1.55; }
+.sidebar nav a { font-size: 1rem; padding: 14px 15px; }
+.profile { font-size: .95rem; }
+.profile small, .eyebrow { font-size: .76rem; }
+button, .button { font-size: 1rem; min-height: 46px; }
+.header-action { font-size: .9rem; }
+.panel label { font-size: 1rem; }
+input, textarea, select { font-size: 1rem; line-height: 1.5; }
+.card span { font-size: .92rem; }
+.card small { font-size: .82rem; }
+.row { font-size: .98rem; }
+.row-id { font-size: .82rem; }
+.pager { font-size: .92rem; }
+.match p { font-size: .95rem; }
+.match-top small { font-size: .75rem; }
+.label { font-size: .76rem; }
+.evidence-summary p, .disclaimer { font-size: .88rem; }
+.form-note small { font-size: .84rem; }
+@media (max-width: 480px) {
+  :root { font-size: 15.5px; }
+  button, .button { min-height: 48px; }
+}
