@@ -72,7 +72,7 @@ def service_status():
     ready, count, expected = index_status()
     diagnostics = []
     if not ready:
-        diagnostics.append('The vector index is incomplete or incompatible; run build_db.py to resume indexing.')
+        diagnostics.append('The vector index is incomplete or incompatible; run python -m backend.build_db to resume indexing.')
     ollama_ready = False
     installed_models = []
     try:

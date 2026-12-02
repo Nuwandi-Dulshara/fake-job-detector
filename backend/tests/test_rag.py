@@ -79,7 +79,7 @@ def test_empty_collection_and_input_validation(tmp_path):
         with pytest.raises(ValueError): r.retrieve(text)
 
 def test_invalid_build_options_do_not_change_existing_index(tmp_path):
-    from build_db import build
+    from backend.build_db import build
     from backend.detector.rag import chroma_client
     from backend.detector.config import COLLECTION
     p = tmp_path / 'jobs.csv'
@@ -110,7 +110,7 @@ def test_only_five_nearest_records_determine_risk(tmp_path):
     assert score_matches(matches)['score'] == 40
 
 def test_interrupted_build_resumes_and_rejects_changed_dataset(tmp_path, monkeypatch):
-    import build_db
+    from backend import build_db
     from backend.detector.config import COLLECTION
     from backend.detector.rag import chroma_client, ServiceUnavailable
     p = tmp_path / 'jobs.csv'

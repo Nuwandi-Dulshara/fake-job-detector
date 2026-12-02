@@ -86,7 +86,7 @@ class Retriever:
                 if collection.count() != meta.get('expected_count'):
                     raise ValueError('Incomplete index')
             except Exception as exc:
-                raise ServiceUnavailable('The job index is not ready. Run python build_db.py first.') from exc
+                raise ServiceUnavailable('The job index is not ready. Run python -m backend.build_db first.') from exc
         self.collection = collection
 
     def retrieve(self, text):
@@ -116,4 +116,4 @@ class Retriever:
         except ServiceUnavailable:
             raise
         except Exception as exc:
-            raise ServiceUnavailable('Unable to query the job index. Check or rebuild it with build_db.py.') from exc
+            raise ServiceUnavailable('Unable to query the job index. Check or rebuild it with python -m backend.build_db.') from exc

@@ -36,10 +36,12 @@ Open http://127.0.0.1:5173. Backend health is available at http://127.0.0.1:8000
 The production index is complete when all 17,880 dataset records are present and health reports `index_ready=true`. To build or resume it:
 
 ```powershell
-.\.venv\Scripts\python.exe build_db.py --batch-size 64 --workers 4
+.\.venv\Scripts\python.exe -m backend.build_db --batch-size 64 --workers 4
 ```
 
 Use `--rebuild` only after intentionally changing the dataset or embedding model. The indexer validates the dataset fingerprint, model identity, record count, and completion metadata before analysis becomes available.
+
+Provision an administrator from the project root with `python -m backend.manage_admin --email you@example.com` using the project environment.
 
 ## Configuration
 
@@ -79,9 +81,9 @@ backend/tests/       API and domain tests
 backend/detector/    Auth, storage, dataset, RAG, explanations, reports, and risk logic
 frontend/             React/Vite app, styles, tests, and browser checks
 data/                SQLite database and persistent ChromaDB index
-build_db.py          Resumable production corpus indexer
-manage_admin.py      Trusted local administrator provisioning
-fake_job_postings.csv  Supplied labeled dataset
+backend/build_db.py  Resumable production corpus indexer
+backend/manage_admin.py  Trusted local administrator provisioning
+backend/datasets/fake_job_postings.csv  Supplied labeled dataset
 ```
 
 Keep the dataset, `data/`, Ollama model storage, and `.env` private in deployments beyond localhost.

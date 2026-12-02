@@ -27,7 +27,7 @@ def response_for(row):
 def create(payload: AnalysisRequest, user=Depends(current_user), _csrf=Depends(require_csrf)):
     ready, _, _ = index_status()
     if not ready:
-        raise HTTPException(status_code=503, detail='The job index is not ready. Complete build_db.py before analyzing jobs.')
+        raise HTTPException(status_code=503, detail='The job index is not ready. Run python -m backend.build_db before analyzing jobs.')
     try:
         service = AnalysisService(auth_for_request())
         analysis_id = service.analyze(request_user_token(user), payload.job_text, payload.language, payload.request_id)
